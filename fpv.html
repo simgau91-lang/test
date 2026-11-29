@@ -1,0 +1,301 @@
+<title>Anatomie FPV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* Layout: planche de papier découpé. Un schéma 2D à plat de drone vu du dessus, cliquable, avec une fiche à côté. */
+:root{
+  --paper:#F0EEE6;      /* ivoire */
+  --card:#FAF9F5;       /* feuille claire */
+  --oat:#E3DACC;        /* ombre papier */
+  --ink:#191919;
+  --ink-soft:#5E5D59;
+  --clay:#D97757;       /* accent signature */
+  --kraft:#D4A27F;
+  --sky:#6A9BCC;
+  --olive:#788C5D;
+  --line:#191919;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1F1E1B;--card:#2A2926;--oat:#12110F;--ink:#F0EEE6;--ink-soft:#B0AEA5;--clay:#E08A6C;--kraft:#B88B68;--sky:#7FA8D4;--olive:#8FA574;--line:#F0EEE6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1F1E1B;--card:#2A2926;--oat:#12110F;--ink:#F0EEE6;--ink-soft:#B0AEA5;--clay:#E08A6C;--kraft:#B88B68;--sky:#7FA8D4;--olive:#8FA574;--line:#F0EEE6;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);margin:0;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(var(--oat) 1px,transparent 1.2px);background-size:22px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding-block:48px 72px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+header.hero{display:grid;gap:18px;max-width:720px;margin-bottom:40px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--clay)}
+.lede{font-size:1.15rem;color:var(--ink-soft);max-width:60ch;margin:0}
+
+/* papier découpé */
+.sheet{background:var(--card);border:1.5px solid var(--line);border-radius:6px;box-shadow:5px 5px 0 var(--oat)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.diagram{padding:12px}
+.diagram svg{display:block;width:100%;height:auto}
+.hint{font:400 12px/1.4 var(--mono);color:var(--ink-soft);padding:6px 10px 2px}
+
+svg .stroke{stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg .part{cursor:pointer;outline:none}
+svg .part .shape{transition:transform .18s ease}
+svg .part:hover .shape,svg .part:focus-visible .shape{transform:translateY(-3px)}
+svg .part.on .halo{opacity:1}
+svg .halo{opacity:0;fill:none;stroke:var(--clay);stroke-width:3;stroke-dasharray:5 5;transition:opacity .15s}
+svg .part:focus-visible .halo{opacity:1}
+svg .tag circle{fill:var(--ink)}
+svg .tag text{fill:var(--paper);font:500 11px var(--mono);text-anchor:middle;dominant-baseline:central}
+svg .part.on .tag circle{fill:var(--clay)}
+svg .part.on .tag text{fill:#fff}
+svg .lbl{font:500 11px var(--mono);fill:var(--ink-soft);letter-spacing:.1em}
+
+.panel{padding:26px;position:sticky;top:16px;display:grid;gap:14px}
+@media(max-width:860px){.panel{position:static}}
+.panel .num{font:500 12px var(--mono);color:var(--clay);letter-spacing:.1em}
+.panel h2{font-size:2rem}
+.panel p{margin:0}
+.panel .role{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
+dl.specs{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem;border-top:1.5px dashed var(--line);padding-top:14px}
+dl.specs dt{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);padding-top:3px}
+dl.specs dd{margin:0}
+.tip{background:var(--oat);border-radius:4px;padding:10px 12px;font-size:.9rem}
+.tip b{color:var(--clay);font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tip{background:#34322E}}
+:root[data-theme="dark"] .tip{background:#34322E}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font:500 13px var(--sans);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:2px 2px 0 var(--oat)}
+.chip:hover{background:var(--oat)}
+.chip[aria-pressed="true"]{background:var(--clay);color:#fff;border-color:var(--line)}
+.chip:focus-visible,svg .part:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+
+section{margin-top:72px}
+section>header{display:grid;gap:10px;max-width:640px;margin-bottom:26px}
+section h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+section>header p{margin:0;color:var(--ink-soft)}
+
+.chains{display:grid;gap:16px}
+.chain{padding:20px;display:grid;gap:12px}
+.chain h3{font-size:1.25rem}
+.chain h3 span{font:500 12px var(--mono);color:var(--clay);letter-spacing:.1em;margin-right:8px;text-transform:uppercase}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}
+.node{font:500 13px var(--sans);border:1.5px solid var(--line);border-radius:4px;padding:6px 12px;background:var(--paper)}
+.node.k{background:var(--kraft);color:#191919}
+.node.s{background:var(--sky);color:#191919}
+.node.o{background:var(--olive);color:#191919}
+.node.c{background:var(--clay);color:#191919}
+.arrow{font:500 14px var(--mono);color:var(--ink-soft)}
+.chain p{margin:0;color:var(--ink-soft);font-size:.95rem;max-width:70ch}
+
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.build .sheet{padding:18px 20px;display:grid;gap:6px;align-content:start}
+.build h3{font-size:1.2rem}
+.build .big{font:500 12px var(--mono);color:var(--clay);letter-spacing:.1em;text-transform:uppercase}
+.build p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+footer{margin-top:64px;font:400 12px var(--mono);color:var(--ink-soft)}
+@media(prefers-reduced-motion:reduce){svg .part .shape{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Guide des composants</span>
+    <h1>Anatomie d'un drone <em>FPV</em></h1>
+    <p class="lede">Un drone FPV est un petit avion à quatre moteurs, piloté à la première personne grâce à une caméra qui retransmet l'image en direct dans des lunettes. Touchez une pièce du schéma pour voir son rôle et ses valeurs typiques sur un modèle 5 pouces.</p>
+  </header>
+
+  <div class="stage">
+    <figure class="sheet diagram" style="margin:0">
+      <svg viewBox="0 0 560 440" role="group" aria-label="Schéma d'un drone FPV vu du dessus">
+        <text class="lbl" x="280" y="22" text-anchor="middle">AVANT</text>
+        <text class="lbl" x="280" y="432" text-anchor="middle">ARRIÈRE</text>
+
+        <!-- bras du châssis -->
+        <g id="frame" class="part" data-id="frame" tabindex="0" role="button" aria-label="Châssis">
+          <g class="shape">
+            <line class="stroke" x1="110" y1="72" x2="450" y2="368" stroke-width="22" style="stroke-width:22"/>
+            <line class="stroke" x1="450" y1="72" x2="110" y2="368" stroke-width="22" style="stroke-width:22"/>
+            <line x1="110" y1="72" x2="450" y2="368" stroke="var(--kraft)" style="stroke-width:16;stroke-linecap:round"/>
+            <line x1="450" y1="72" x2="110" y2="368" stroke="var(--kraft)" style="stroke-width:16;stroke-linecap:round"/>
+            <rect class="stroke" x="196" y="150" width="168" height="170" rx="10" fill="var(--kraft)"/>
+            <circle cx="214" cy="168" r="4" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/>
+            <circle cx="346" cy="168" r="4" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/>
+            <circle cx="214" cy="302" r="4" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/>
+            <circle cx="346" cy="302" r="4" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/>
+          </g>
+          <rect class="halo" x="190" y="144" width="180" height="182" rx="14"/>
+          <g class="tag" transform="translate(196,150)"><circle r="11"/><text>1</text></g>
+        </g>
+
+        <!-- hélices + moteurs -->
+        <g class="part" data-id="prop" tabindex="0" role="button" aria-label="Hélices">
+          <g class="shape">
+            <g id="p1" transform="translate(110,72)"><circle r="64" fill="var(--sky)" fill-opacity=".22" stroke="var(--sky)" style="stroke-width:2;stroke-dasharray:4 5"/><ellipse rx="62" ry="9" fill="var(--sky)" class="stroke" transform="rotate(-25)"/></g>
+            <g transform="translate(450,72)"><circle r="64" fill="var(--sky)" fill-opacity=".22" stroke="var(--sky)" style="stroke-width:2;stroke-dasharray:4 5"/><ellipse rx="62" ry="9" fill="var(--sky)" class="stroke" transform="rotate(25)"/></g>
+            <g transform="translate(110,368)"><circle r="64" fill="var(--sky)" fill-opacity=".22" stroke="var(--sky)" style="stroke-width:2;stroke-dasharray:4 5"/><ellipse rx="62" ry="9" fill="var(--sky)" class="stroke" transform="rotate(25)"/></g>
+            <g transform="translate(450,368)"><circle r="64" fill="var(--sky)" fill-opacity=".22" stroke="var(--sky)" style="stroke-width:2;stroke-dasharray:4 5"/><ellipse rx="62" ry="9" fill="var(--sky)" class="stroke" transform="rotate(-25)"/></g>
+          </g>
+          <circle class="halo" cx="110" cy="72" r="68"/><circle class="halo" cx="450" cy="72" r="68"/>
+          <circle class="halo" cx="110" cy="368" r="68"/><circle class="halo" cx="450" cy="368" r="68"/>
+          <g class="tag" transform="translate(58,34)"><circle r="11"/><text>2</text></g>
+        </g>
+
+        <g class="part" data-id="motor" tabindex="0" role="button" aria-label="Moteurs">
+          <g class="shape">
+            <g transform="translate(110,72)"><circle r="19" fill="var(--clay)" class="stroke"/><circle r="8" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/></g>
+            <g transform="translate(450,72)"><circle r="19" fill="var(--clay)" class="stroke"/><circle r="8" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/></g>
+            <g transform="translate(110,368)"><circle r="19" fill="var(--clay)" class="stroke"/><circle r="8" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/></g>
+            <g transform="translate(450,368)"><circle r="19" fill="var(--clay)" class="stroke"/><circle r="8" fill="var(--paper)" class="stroke" style="stroke-width:1.5"/></g>
+          </g>
+          <circle class="halo" cx="110" cy="72" r="26"/><circle class="halo" cx="450" cy="72" r="26"/>
+          <circle class="halo" cx="110" cy="368" r="26"/><circle class="halo" cx="450" cy="368" r="26"/>
+          <g class="tag" transform="translate(128,92)"><circle r="11"/><text>3</text></g>
+        </g>
+
+        <!-- ESC + FC empilés -->
+        <g class="part" data-id="esc" tabindex="0" role="button" aria-label="Contrôleur de moteurs ESC">
+          <g class="shape"><rect class="stroke" x="236" y="186" width="88" height="88" rx="6" fill="var(--olive)"/>
+            <rect x="246" y="196" width="68" height="10" fill="var(--paper)" opacity=".5"/><rect x="246" y="254" width="68" height="10" fill="var(--paper)" opacity=".5"/></g>
+          <rect class="halo" x="231" y="181" width="98" height="98" rx="9"/>
+          <g class="tag" transform="translate(324,274)"><circle r="11"/><text>5</text></g>
+        </g>
+        <g class="part" data-id="fc" tabindex="0" role="button" aria-label="Contrôleur de vol">
+          <g class="shape"><rect class="stroke" x="244" y="178" width="72" height="72" rx="6" fill="var(--card)"/>
+            <rect x="262" y="196" width="36" height="36" rx="3" fill="var(--ink)"/>
+            <circle cx="280" cy="214" r="5" fill="var(--clay)"/></g>
+          <rect class="halo" x="238" y="172" width="84" height="84" rx="9"/>
+          <g class="tag" transform="translate(244,178)"><circle r="11"/><text>4</text></g>
+        </g>
+
+        <!-- batterie -->
+        <g class="part" data-id="battery" tabindex="0" role="button" aria-label="Batterie">
+          <g class="shape"><rect class="stroke" x="210" y="284" width="140" height="48" rx="8" fill="var(--ink)"/>
+            <rect x="222" y="296" width="116" height="24" rx="3" fill="var(--clay)" opacity=".95"/>
+            <text x="280" y="309" text-anchor="middle" dominant-baseline="central" style="font:500 11px var(--mono);fill:#191919">6S LiPo</text></g>
+          <rect class="halo" x="204" y="278" width="152" height="60" rx="12"/>
+          <g class="tag" transform="translate(350,284)"><circle r="11"/><text>6</text></g>
+        </g>
+
+        <!-- caméra -->
+        <g class="part" data-id="camera" tabindex="0" role="button" aria-label="Caméra FPV">
+          <g class="shape"><rect class="stroke" x="256" y="116" width="48" height="42" rx="6" fill="var(--card)"/>
+            <circle cx="280" cy="124" r="11" fill="var(--sky)" class="stroke"/><circle cx="280" cy="124" r="4" fill="var(--ink)"/></g>
+          <rect class="halo" x="250" y="110" width="60" height="54" rx="10"/>
+          <g class="tag" transform="translate(306,116)"><circle r="11"/><text>7</text></g>
+        </g>
+
+        <!-- VTX -->
+        <g class="part" data-id="vtx" tabindex="0" role="button" aria-label="Émetteur vidéo VTX">
+          <g class="shape"><rect class="stroke" x="324" y="214" width="34" height="32" rx="4" fill="var(--sky)"/>
+            <rect x="330" y="220" width="22" height="6" fill="var(--paper)" opacity=".7"/></g>
+          <rect class="halo" x="318" y="208" width="46" height="44" rx="8"/>
+          <g class="tag" transform="translate(358,214)"><circle r="11"/><text>8</text></g>
+        </g>
+
+        <!-- récepteur -->
+        <g class="part" data-id="rx" tabindex="0" role="button" aria-label="Récepteur radio">
+          <g class="shape"><rect class="stroke" x="202" y="214" width="34" height="32" rx="4" fill="var(--kraft)"/>
+            <rect x="208" y="220" width="22" height="6" fill="var(--paper)" opacity=".7"/></g>
+          <rect class="halo" x="196" y="208" width="46" height="44" rx="8"/>
+          <g class="tag" transform="translate(202,214)"><circle r="11"/><text>9</text></g>
+        </g>
+
+        <!-- antennes -->
+        <g class="part" data-id="antenna" tabindex="0" role="button" aria-label="Antennes">
+          <g class="shape">
+            <path class="stroke" d="M338 332 L352 404" fill="none" style="stroke-width:3"/><circle cx="352" cy="408" r="6" fill="var(--clay)" class="stroke"/>
+            <path class="stroke" d="M222 332 L208 404" fill="none" style="stroke-width:3"/><circle cx="208" cy="408" r="6" fill="var(--olive)" class="stroke"/>
+          </g>
+          <circle class="halo" cx="352" cy="408" r="14"/><circle class="halo" cx="208" cy="408" r="14"/>
+          <g class="tag" transform="translate(376,404)"><circle r="11"/><text>10</text></g>
+        </g>
+      </svg>
+      <div class="hint">Vue du dessus, hélices en pointillés. Utilisez aussi Tab et Entrée.</div>
+    </figure>
+
+    <article class="sheet panel" aria-live="polite" id="panel"></article>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Choisir un composant"></div>
+
+  <section>
+    <header>
+      <span class="eyebrow">Trois circuits</span>
+      <h2>Ce qui circule dans le drone</h2>
+      <p>Chaque pièce appartient à l'un de ces trois circuits : l'énergie, le pilotage, l'image.</p>
+    </header>
+    <div class="chains">
+      <div class="chain sheet">
+        <h3><span>Énergie</span>De la batterie aux hélices</h3>
+        <div class="flow"><span class="node k">Batterie</span><span class="arrow">→</span><span class="node o">ESC</span><span class="arrow">→</span><span class="node c">Moteurs</span><span class="arrow">→</span><span class="node s">Hélices</span></div>
+        <p>La batterie délivre jusqu'à 100 A lors d'un plein gaz. L'ESC transforme ce courant continu en trois phases pour chaque moteur et ajuste la vitesse des milliers de fois par seconde.</p>
+      </div>
+      <div class="chain sheet">
+        <h3><span>Pilotage</span>De vos mains au vol</h3>
+        <div class="flow"><span class="node k">Radiocommande</span><span class="arrow">→</span><span class="node k">Récepteur</span><span class="arrow">→</span><span class="node o">Contrôleur de vol</span><span class="arrow">→</span><span class="node o">ESC</span><span class="arrow">→</span><span class="node c">Moteurs</span></div>
+        <p>Le contrôleur de vol lit les ordres du pilote et les données du gyroscope. Il recalcule la vitesse de chaque moteur plus de 4 000 fois par seconde pour garder l'appareil stable.</p>
+      </div>
+      <div class="chain sheet">
+        <h3><span>Image</span>Des yeux du drone à vos lunettes</h3>
+        <div class="flow"><span class="node s">Caméra</span><span class="arrow">→</span><span class="node o">Contrôleur de vol (OSD)</span><span class="arrow">→</span><span class="node s">VTX</span><span class="arrow">→</span><span class="node s">Antenne</span><span class="arrow">⋯</span><span class="node k">Lunettes</span></div>
+        <p>L'image part sans compression lourde pour garder un retard de quelques dizaines de millisecondes. Le contrôleur de vol y superpose les infos de vol : tension, altitude, chrono.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header>
+      <span class="eyebrow">Trois façons de voler</span>
+      <h2>Le même schéma, des tailles différentes</h2>
+      <p>Les composants restent les mêmes. Leur taille et leur puissance changent selon l'usage.</p>
+    </header>
+    <div class="build">
+      <div class="sheet"><span class="big">Tiny whoop · 65 mm</span><h3>Pour voler en salon</h3><p>Hélices carénées, batterie 1S, moteurs 0802. Environ 30 g. Idéal pour apprendre sans rien casser.</p></div>
+      <div class="sheet"><span class="big">Freestyle · 5 pouces</span><h3>Le standard</h3><p>Batterie 6S, moteurs 2207, environ 650 g avec batterie. Acrobaties, vitesse et caméra sport embarquée.</p></div>
+      <div class="sheet"><span class="big">Longrange · 7 pouces</span><h3>Pour aller loin</h3><p>Grandes hélices, batterie Li-ion 4S ou 6S, GPS indispensable. Quelques kilomètres de portée et plus de 20 minutes de vol.</p></div>
+    </div>
+  </section>
+
+  <footer>Valeurs indicatives pour un drone 5 pouces. Respectez la réglementation locale : enregistrement, hauteur maximale, zones interdites.</footer>
+</div>
+
+<script>
+var PARTS=[
+ {id:'frame',n:1,name:'Châssis',role:'Le squelette du drone.',txt:"Quatre bras reliés à un corps central. Il porte tout le reste et encaisse les chocs. La plupart sont en fibre de carbone de 4 à 6 mm d'épaisseur, une matière légère et très rigide.",specs:[['Taille','Empattement de 220 mm (5 pouces)'],['Matière','Fibre de carbone 3K'],['Poids','Environ 100 g']],tip:"Un bras cassé se remplace seul. Gardez-en toujours une paire de rechange."},
+ {id:'prop',n:2,name:'Hélices',role:'Elles transforment la rotation en poussée.',txt:"Elles tournent par paires en sens contraires pour annuler le couple. Le pas et le nombre de pales changent le grip et l'agressivité de la réponse.",specs:[['Format','5143 : 5,1 pouces, pas de 4,3, 3 pales'],['Matière','Polycarbonate'],['Sens','Deux horaires, deux antihoraires']],tip:"Une hélice abîmée provoque des vibrations qui se voient dans l'image. Changez-les souvent, elles coûtent peu."},
+ {id:'motor',n:3,name:'Moteurs',role:'Quatre moteurs brushless, sans balais.',txt:"Chaque moteur est une cloche tournante autour d'un stator bobiné. Les quatre chiffres du nom donnent le diamètre et la hauteur du stator en millimètres. Le KV indique les tours par minute et par volt.",specs:[['Exemple','2207 : stator de 22 mm sur 7 mm'],['KV','1700 à 1950 en 6S'],['Poussée','Environ 1,5 kg chacun']],tip:"Plus le KV est haut, plus le moteur tourne vite à vide, mais moins il a de couple."},
+ {id:'fc',n:4,name:'Contrôleur de vol',role:'Le cerveau du drone.',txt:"Il contient le gyroscope et l'accéléromètre. Il compare vos ordres à la position réelle et corrige les moteurs en continu. On le règle avec un logiciel libre comme Betaflight sur ordinateur.",specs:[['Processeur','STM32 F4, F7 ou H7'],['Gyroscope','Mesure à 8 kHz'],['Extras','Carte SD pour la boîte noire, OSD, barométrie']],tip:"La boîte noire enregistre chaque réglage du vol. Elle sert à régler précisément les filtres."},
+ {id:'esc',n:5,name:'ESC',role:'Le variateur de chaque moteur.',txt:"Il reçoit la consigne du contrôleur de vol et alimente les trois phases du moteur à la bonne cadence. Sur un 5 pouces, les quatre ESC sont réunis sur une seule carte, dite 4-en-1, vissée sous le contrôleur de vol.",specs:[['Courant','45 à 60 A par moteur'],['Tension','3 à 6S'],['Firmware','BLHeli_S, BlueJay ou AM32']],tip:"Un ESC sous-dimensionné chauffe puis grille au premier plein gaz."},
+ {id:'battery',n:6,name:'Batterie',role:'La réserve d\'énergie.',txt:"Une batterie lithium-polymère (LiPo). Le chiffre suivi de S compte les éléments en série : chacun fournit 3,7 V nominal, 4,2 V chargé. Le C indique le courant que la batterie peut débiter sans souffrir.",specs:[['Format','6S, 1100 à 1500 mAh'],['Tension','25,2 V chargée'],['Autonomie','3 à 5 minutes en freestyle']],tip:"Ne la stockez jamais pleine. Utilisez le mode stockage du chargeur, à 3,8 V par élément."},
+ {id:'camera',n:7,name:'Caméra FPV',role:'Les yeux du pilote.',txt:"Elle est choisie pour sa faible latence et sa lecture des contrastes, pas pour sa définition. En analogique, elle a une latence de 20 à 30 ms. En numérique, l'image est nette mais un peu plus tardive.",specs:[['Capteur','Format 1/1,8 ou 1/3 de pouce'],['Champ','Environ 150° en grand angle'],['Inclinaison','Réglable de 20° à 40°']],tip:"Plus vous volez vite, plus vous inclinez la caméra vers le haut."},
+ {id:'vtx',n:8,name:'Émetteur vidéo (VTX)',role:'Il envoie l\'image vers vos lunettes.',txt:"Il prend le signal de la caméra et l'émet sur une fréquence radio, souvent 5,8 GHz. Il existe plusieurs systèmes : analogique, DJI O3, HDZero, Walksnail. Ils ne se parlent pas entre eux.",specs:[['Fréquence','5,8 GHz'],['Puissance','25 à 800 mW selon la loi du pays'],['Canaux','40 canaux répartis en 5 bandes']],tip:"Branchez toujours l'antenne avant d'alimenter le VTX. Sinon il chauffe et peut griller."},
+ {id:'rx',n:9,name:'Récepteur radio',role:'Il écoute la radiocommande.',txt:"Il capte les ordres du pilote et les passe au contrôleur de vol. Le protocole ExpressLRS (ELRS) est devenu la référence : il est libre, léger, rapide et porte très loin.",specs:[['Protocole','ExpressLRS, Crossfire'],['Fréquence','2,4 GHz ou 868/915 MHz'],['Fréquence d\'envoi','Jusqu\'à 500 paquets par seconde']],tip:"Configurez toujours un failsafe : sans signal, le drone doit se désarmer ou revenir, jamais s'enfuir."},
+ {id:'antenna',n:10,name:'Antennes',role:'Elles font entrer et sortir les signaux.',txt:"Chaque radio a la sienne : une pour la vidéo, une pour la commande. Elles sont souvent polarisées circulairement, pour que le signal reste bon quelle que soit l'inclinaison du drone.",specs:[['Vidéo','Polarisation RHCP, type pagode ou dipôle'],['Commande','Dipôle ou T'],['Gain','1,5 à 2 dBi']],tip:"Évitez de les plier ou de les coincer contre le carbone, qui bloque les ondes."}
+];
+var panel=document.getElementById('panel'),chips=document.getElementById('chips'),cur=null;
+function show(id,move){
+  var p=PARTS.filter(function(x){return x.id===id})[0];if(!p)return;cur=id;
+  var h='<span class="num">'+(p.n<10?'0':'')+p.n+' / 10</span><h2>'+p.name+'</h2><p class="role">'+p.role+'</p><p>'+p.txt+'</p><dl class="specs">';
+  p.specs.forEach(function(s){h+='<dt>'+s[0]+'</dt><dd>'+s[1]+'</dd>'});
+  h+='</dl><div class="tip"><b>À retenir.</b> '+p.tip+'</div>';
+  panel.innerHTML=h;
+  document.querySelectorAll('svg .part').forEach(function(g){g.classList.toggle('on',g.dataset.id===id)});
+  chips.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.id===id))});
+}
+PARTS.forEach(function(p){
+  var b=document.createElement('button');b.className='chip';b.dataset.id=p.id;b.textContent=p.n+'. '+p.name;
+  b.addEventListener('click',function(){show(p.id)});chips.appendChild(b);
+});
+document.querySelectorAll('svg .part').forEach(function(g){
+  g.addEventListener('click',function(){show(g.dataset.id)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.id)}});
+});
+show('motor');
+</script>
