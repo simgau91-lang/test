@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Logo drone FPV">
+  <rect width="200" height="200" rx="28" fill="#F0EEE6"/>
+  <g stroke="#191919" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <line x1="48" y1="48" x2="152" y2="152" stroke-width="12"/>
+    <line x1="152" y1="48" x2="48" y2="152" stroke-width="12"/>
+    <line x1="48" y1="48" x2="152" y2="152" stroke="#D4A27F" stroke-width="7"/>
+    <line x1="152" y1="48" x2="48" y2="152" stroke="#D4A27F" stroke-width="7"/>
+    <g fill="#6A9BCC" fill-opacity=".35" stroke-width="3">
+      <circle cx="48" cy="48" r="30"/><circle cx="152" cy="48" r="30"/>
+      <circle cx="48" cy="152" r="30"/><circle cx="152" cy="152" r="30"/>
+    </g>
+    <g fill="#D97757">
+      <circle cx="48" cy="48" r="9"/><circle cx="152" cy="48" r="9"/>
+      <circle cx="48" cy="152" r="9"/><circle cx="152" cy="152" r="9"/>
+    </g>
+    <rect x="80" y="76" width="40" height="48" rx="8" fill="#FAF9F5"/>
+    <circle cx="100" cy="92" r="9" fill="#191919"/>
+    <circle cx="100" cy="92" r="4" fill="#D97757" stroke="none"/>
+  </g>
+</svg>
