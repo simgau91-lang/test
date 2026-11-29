@@ -102,6 +102,31 @@ section>header p{margin:0;color:var(--ink-soft)}
 .build p{margin:0;font-size:.92rem;color:var(--ink-soft)}
 footer{margin-top:64px;font:400 12px var(--mono);color:var(--ink-soft)}
 @media(prefers-reduced-motion:reduce){svg .part .shape{transition:none}}
+
+/* transmission vidéo */
+.tx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:26px}
+@media(max-width:860px){.tx{grid-template-columns:minmax(0,1fr)}}
+.tx h3{font-size:1.7rem}
+.tx p{margin:0}
+.tx .role{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink-soft);margin-top:6px}
+.tx ul{margin:10px 0 0;padding-left:1.1em;font-size:.92rem}
+.tx li{margin:3px 0}
+.meter{display:grid;gap:12px;align-content:start}
+.m-row{display:grid;gap:5px}
+.m-row .m-top{display:flex;justify-content:space-between;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+.m-row .m-top b{color:var(--ink);font-weight:500;text-transform:none;letter-spacing:0}
+.bar{height:12px;border:1.5px solid var(--line);border-radius:3px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--clay);transition:width .25s ease}
+.m-row.l .bar i{background:var(--sky)}
+.m-row.p .bar i{background:var(--olive)}
+.tx-flow{margin-top:14px}
+.cmp{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:22px}
+.cmp th,.cmp td{border-bottom:1.5px dashed var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.cmp th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+.cmp-wrap{overflow-x:auto;padding:6px 14px 14px}
+.cmp tr.on td{background:var(--oat)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 
 <div class="wrap">
@@ -250,6 +275,18 @@ footer{margin-top:64px;font:400 12px var(--mono);color:var(--ink-soft)}
     </div>
   </section>
 
+
+  <section id="transmission">
+    <header>
+      <span class="eyebrow">Transmission vidéo</span>
+      <h2>Comment l'image arrive dans vos lunettes</h2>
+      <p>Quatre systèmes se partagent le marché. Ils n'utilisent pas le même format d'image et ne sont pas compatibles entre eux : choisissez-en un avant d'acheter drone et lunettes.</p>
+    </header>
+    <div class="tx-tabs chips" id="txTabs" role="group" aria-label="Choisir un système vidéo" style="margin-top:0"></div>
+    <article class="sheet tx" id="tx" aria-live="polite"></article>
+    <div class="sheet cmp-wrap"><table class="cmp" id="cmp"></table></div>
+  </section>
+
   <section>
     <header>
       <span class="eyebrow">Trois façons de voler</span>
@@ -298,4 +335,47 @@ document.querySelectorAll('svg .part').forEach(function(g){
   g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.id)}});
 });
 show('motor');
+
+var TX=[
+ {id:'ana',name:'Analogique',tag:'5,8 GHz · le classique',role:'Le signal vidéo est envoyé tel quel, ligne par ligne, comme une vieille télévision.',
+  lat:'20 à 30 ms',latv:90,qual:'480p, bruité',qualv:20,rng:'Très bonne, se dégrade doucement',rngv:80,price:'Faible',pricev:90,
+  pros:['Latence très basse et stable','Matériel bon marché, tout est compatible','Le signal se brouille doucement avant de couper : on peut encore se poser'],
+  cons:['Image grossière, sensible aux parasites','Couleurs et détails médiocres','Interférences si plusieurs pilotes sont sur le même canal'],
+  flow:['Caméra','VTX analogique','Antenne','Lunettes'],use:'Course, apprentissage, petit budget.',
+  rows:['Analogique','20-30 ms','480p','25-800 mW','Faible']},
+ {id:'dji',name:'DJI O3 / O4',tag:'Numérique · HD',role:'L\'image est compressée puis envoyée en numérique, avec correction d\'erreurs.',
+  lat:'28 à 40 ms',latv:70,qual:'1080p, 100 images/s',qualv:95,rng:'Excellente, jusqu\'à plusieurs km',rngv:95,price:'Élevé',pricev:30,
+  pros:['Image nette et fluide, enregistrée en HD','Portée et fiabilité très bonnes','Écosystème complet : lunettes, unité aérienne, télécommande'],
+  cons:['Prix élevé, matériel fermé','Latence un peu plus forte que l\'analogique','Le signal peut se figer ou couper brutalement en limite de portée'],
+  flow:['Caméra','Unité aérienne DJI','Antennes','Lunettes DJI'],use:'Freestyle, cinéma, longrange.',
+  rows:['DJI O3 / O4','28-40 ms','1080p','25-1000 mW','Élevé']},
+ {id:'hdz',name:'HDZero',tag:'Numérique · faible latence',role:'Un système numérique pensé pour la course : il garde l\'image courte et rapide.',
+  lat:'15 à 20 ms',latv:100,qual:'720p, 60 images/s',qualv:65,rng:'Bonne',rngv:65,price:'Moyen',pricev:55,
+  pros:['Latence aussi basse que l\'analogique','Image propre, sans parasites','Format ouvert, nombreux fabricants'],
+  cons:['Définition inférieure à DJI et Walksnail','Portée moindre en longrange','Moins de modèles de lunettes'],
+  flow:['Caméra','VTX HDZero','Antenne','Lunettes HDZero'],use:'Course, pilotes qui veulent du net sans perdre en réactivité.',
+  rows:['HDZero','15-20 ms','720p','25-1000 mW','Moyen']},
+ {id:'wal',name:'Walksnail Avatar',tag:'Numérique · rapport qualité-prix',role:'Une alternative numérique HD, moins chère que DJI.',
+  lat:'22 à 30 ms',latv:78,qual:'1080p, 60 images/s',qualv:85,rng:'Très bonne',rngv:80,price:'Moyen',pricev:60,
+  pros:['Image HD à prix plus doux','Enregistrement dans les lunettes','Bonne portée'],
+  cons:['Écosystème plus petit que DJI','Latence un peu plus haute en 1080p','Matériel fermé'],
+  flow:['Caméra','VTX Avatar','Antenne','Lunettes Avatar'],use:'Freestyle HD avec un budget plus serré.',
+  rows:['Walksnail Avatar','22-30 ms','1080p','25-700 mW','Moyen']}
+];
+var txBox=document.getElementById('tx'),txTabs=document.getElementById('txTabs'),cmp=document.getElementById('cmp');
+function row(cls,label,val,pct){return '<div class="m-row '+cls+'"><div class="m-top"><span>'+label+'</span><b>'+val+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'}
+function flow(a){var h='';a.forEach(function(n,i){if(i)h+='<span class="arrow">→</span>';h+='<span class="node '+(i==0||i==a.length-1?'s':'o')+'">'+n+'</span>'});return h}
+function showTx(id){
+  var t=TX.filter(function(x){return x.id===id})[0];if(!t)return;
+  var h='<div><span class="num eyebrow">'+t.tag+'</span><h3>'+t.name+'</h3><p class="role">'+t.role+'</p><div class="flow tx-flow">'+flow(t.flow)+'</div>';
+  h+='<ul>'+t.pros.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><ul>'+t.cons.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+  h+='<div class="tip" style="margin-top:14px"><b>Pour qui.</b> '+t.use+'</div></div>';
+  h+='<div class="meter">'+row('l','Latence (plus long = plus lent)',t.lat,100-t.latv+10)+row('','Qualité d\'image',t.qual,t.qualv)+row('p','Portée',t.rng,t.rngv)+row('','Prix abordable',t.price,t.pricev)+'</div>';
+  txBox.innerHTML=h;
+  txTabs.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.id===id))});
+  cmp.querySelectorAll('tr[data-id]').forEach(function(r){r.classList.toggle('on',r.dataset.id===id)});
+}
+TX.forEach(function(t){var b=document.createElement('button');b.className='chip';b.dataset.id=t.id;b.textContent=t.name;b.addEventListener('click',function(){showTx(t.id)});txTabs.appendChild(b)});
+cmp.innerHTML='<thead><tr><th>Système</th><th>Latence</th><th>Définition</th><th>Puissance</th><th>Prix</th></tr></thead><tbody>'+TX.map(function(t){return '<tr data-id="'+t.id+'"><td>'+t.rows.join('</td><td>')+'</td></tr>'}).join('')+'</tbody>';
+showTx('ana');
 </script>
